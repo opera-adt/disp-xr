@@ -88,12 +88,10 @@ def get_metadata(disp_nc: str | Path, reference_date: Optional[str] = None) -> d
     metadata["AZIMUTH_PIXEL_SIZE"] = 14.1  # where this comes from
 
     # Datetime
-    t = pd.to_datetime(
-        [
-            metadata["reference_zero_doppler_start_time"],
-            metadata["reference_zero_doppler_end_time"],
-        ]
-    )
+    t = pd.to_datetime([
+        metadata["reference_zero_doppler_start_time"],
+        metadata["reference_zero_doppler_end_time"],
+    ])
     t_mid = t[0] + t.diff()[1] / 2
     total_seconds = (
         t_mid.hour * 3600 + t_mid.minute * 60 + t_mid.second + t_mid.microsecond / 1e6
@@ -474,14 +472,12 @@ def create_timeseries_h5(
         meta = get_metadata(disp_df.path.iloc[0], ref_date.strftime("%Y%m%d"))
 
         # Select only variables needed
-        small_stack = stack[
-            [
-                "displacement",
-                "water_mask",
-                "recommended_mask",
-                "connected_component_labels",
-            ]
-        ]
+        small_stack = stack[[
+            "displacement",
+            "water_mask",
+            "recommended_mask",
+            "connected_component_labels",
+        ]]
 
         # Get reference point
         if (ref_lalo is None) & (ref_yx is not None):
