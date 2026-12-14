@@ -67,13 +67,11 @@ def func_stat(mode: str) -> Callable:
     try:
         return operations[mode]
     except KeyError:
-        raise ValueError(
-            (
-                f"Unsupported mode: '{mode}'."
-                " Valid options are 'mean', 'median', 'max',"
-                " 'min', 'std', 'var', 'sum'"
-            )
-        )
+        raise ValueError((
+            f"Unsupported mode: '{mode}'."
+            " Valid options are 'mean', 'median', 'max',"
+            " 'min', 'std', 'var', 'sum'"
+        ))
 
 
 def get_stack_stat(stack_xr: xr.DataArray, mode: str = "mean") -> xr.DataArray:
